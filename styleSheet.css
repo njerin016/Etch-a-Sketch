@@ -8,7 +8,7 @@
 .square {
     width: 60px;
     height: 60px;
-    background-color: purple;
+    background-color: gainsboro;
     flex-shrink: 0;
     border: 1px solid black;
     box-sizing: border-box;

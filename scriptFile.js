@@ -1,17 +1,27 @@
 const container = document.querySelector("#container");
+const gridSize = 16;
 
-for (let i = 0; i < 256; i++) {
-    const square = document.createElement("div");
-    square.classList.add("square");
+ const squareWidth = 960 / gridSize;
 
-    container.appendChild(square);
-}
+        for (let i = 0; i < (gridSize * gridSize); i++) {
+            const square = document.createElement("div");
+            square.classList.add("square");
+            
+            square.style.width = `${squareWidth}px`;
+            square.style.height = `${squareWidth}px`;
+
+            container.appendChild(square);
+        }
 
 const allSquares = document.querySelectorAll(".square");
 
 allSquares.forEach(function(square) {
     square.addEventListener("mouseover", function(){
-        square.style.backgroundColor = "red";
+        const randomRed = Math.floor(Math.random() * 256);
+        const randomGreen = Math.floor(Math.random() * 256);
+        const randomBlue = Math.floor(Math.random() * 256);
+
+        square.style.backgroundColor = `rgb(${randomRed}, ${randomGreen}, ${randomBlue})`;
     })
 });
 
@@ -33,13 +43,18 @@ resize.addEventListener("click", function() {
         for (let i = 0; i < (gridSize * gridSize); i++) {
             const square = document.createElement("div");
             square.classList.add("square");
+
             square.style.width = `${squareWidth}px`;
             square.style.height = `${squareWidth}px`;
 
             container.appendChild(square);
 
             square.addEventListener("mouseover", function(){
-                square.style.backgroundColor = "green";
+                const randomRed = Math.floor(Math.random() * 256);
+                const randomGreen = Math.floor(Math.random() * 256);
+                const randomBlue = Math.floor(Math.random() * 256);
+        
+                square.style.backgroundColor = `rgb(${randomRed}, ${randomGreen}, ${randomBlue})`;
             });
         }
     }
